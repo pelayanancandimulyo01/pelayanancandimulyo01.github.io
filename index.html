@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pelayanan Operator Sekolah - SDN Candimulyo 01</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+
+    <!-- Decorative Background Elements -->
+    <div class="bg-gradient-top"></div>
+    <div class="bg-blur-circle"></div>
+
+    <!-- Header / Navbar -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="building-2" class="icon-logo"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 class="logo-title">SDN Candimulyo 01</h1>
+                    <p class="logo-subtitle">Layanan Terpadu Operator Sekolah</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span class="status-text">Senin - Jumat | 08:00 - 15:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- Left Panel: Information -->
+        <aside class="info-panel">
+            <!-- Instructions Card -->
+            <div class="card instruction-card">
+                <div class="card-icon-header">
+                    <i data-lucide="clipboard-list" class="header-icon"></i>
+                </div>
+                <h3 class="card-title">Prosedur Layanan</h3>
+                <ul class="steps-list">
+                    <li class="step-item">
+                        <div class="step-badge">1</div>
+                        <p class="step-desc">Lengkapi formulir pendaftaran dengan data diri yang sesuai dan valid.</p>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-badge">2</div>
+                        <p class="step-desc">Pilih jadwal kedatangan. Pastikan nomor WhatsApp aktif untuk notifikasi.</p>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-badge">3</div>
+                        <p class="step-desc">Simpan E-Tiket dan tunjukkan kepada petugas TU saat Anda tiba di sekolah.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Support Card -->
+            <div class="card support-card">
+                <div class="support-bg-icon">
+                    <i data-lucide="headphones"></i>
+                </div>
+                <h3 class="support-title">Butuh Bantuan?</h3>
+                <p class="support-desc">Admin Tata Usaha siap membantu Anda jika mengalami kesulitan.</p>
+                <a href="#" class="btn btn-white btn-support">
+                    <i data-lucide="message-circle" class="btn-icon"></i>
+                    Chat Admin TU
+                </a>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Form & Result -->
+        <section class="action-panel">
+            <div class="card main-action-card">
+                
+                <!-- Loading State -->
+                <div id="loadingOverlay" class="loading-overlay hidden">
+                    <div class="spinner-container">
+                        <div class="spinner-track"></div>
+                        <div class="spinner-head"></div>
+                    </div>
+                    <p class="loading-text">Menghubungkan ke server & mengirim WhatsApp...</p>
+                </div>
+
+                <!-- FORM SECTION -->
+                <div id="formSection" class="section-container form-section animate-slide-up">
+                    <div class="section-header">
+                        <h2 class="section-title">Ambil Antrean</h2>
+                        <p class="section-subtitle">Silakan isi detail keperluan Anda di bawah ini.</p>
+                    </div>
+                    
+                    <form id="layananForm" class="form-container">
+                        
+                        <!-- Nama & WA -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="namaLengkap" class="form-label">Nama Lengkap</label>
+                                <div class="input-wrapper">
+                                    <div class="input-icon-left">
+                                        <i data-lucide="user" class="input-icon"></i>
+                                    </div>
+                                    <input type="text" id="namaLengkap" required
+                                        class="form-input" 
+                                        placeholder="Sesuai kartu identitas">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="nomorWA" class="form-label">Nomor WhatsApp</label>
+                                <div class="input-wrapper">
+                                    <div class="input-icon-left">
+                                        <i data-lucide="phone" class="input-icon"></i>
+                                    </div>
+                                    <input type="tel" id="nomorWA" required pattern="^[0-9]+$"
+                                        class="form-input" 
+                                        placeholder="Contoh: 08123456789">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jenis Layanan -->
+                        <div class="form-group">
+                            <label for="jenisLayanan" class="form-label">Tujuan Layanan</label>
+                            <div class="input-wrapper">
+                                <div class="input-icon-left">
+                                    <i data-lucide="layers" class="input-icon"></i>
+                                </div>
+                                <select id="jenisLayanan" required class="form-select">
+                                    <option value="" disabled selected>-- Pilih jenis keperluan administrasi --</option>
+                                    <option value="Surat Ijin Cuti Kerja">Pembuatan Surat Ijin Cuti Kerja</option>
+                                    <option value="Surat Ijin Mengganti Ijazah">Penerbitan Surat Ijin Mengganti Ijazah (Hilang/Rusak)</option>
+                                    <option value="Legalisir Ijazah">Legalisir Dokumen / Ijazah Resmi</option>
+                                    <option value="Surat Ijin Pindah Sekolah">Pengurusan Administrasi Pindah Sekolah</option>
+                                </select>
+                                <div class="input-icon-right">
+                                    <i data-lucide="chevron-down" class="input-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tanggal & Jam -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="tanggalKedatangan" class="form-label">Tanggal Kehadiran</label>
+                                <div class="input-wrapper">
+                                    <div class="input-icon-left">
+                                        <i data-lucide="calendar-days" class="input-icon"></i>
+                                    </div>
+                                    <input type="date" id="tanggalKedatangan" required class="form-input cursor-pointer">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="waktuKedatangan" class="form-label">Prakiraan Jam</label>
+                                <div class="input-wrapper">
+                                    <div class="input-icon-left">
+                                        <i data-lucide="clock" class="input-icon"></i>
+                                    </div>
+                                    <select id="waktuKedatangan" required class="form-select">
+                                        <option value="" disabled selected>Pilih Jam Operasional</option>
+                                        <option value="08:00 - 09:00">08:00 - 09:00 WIB</option>
+                                        <option value="09:00 - 10:00">09:00 - 10:00 WIB</option>
+                                        <option value="10:00 - 11:00">10:00 - 11:00 WIB</option>
+                                        <option value="11:00 - 12:00">11:00 - 12:00 WIB</option>
+                                        <option value="13:00 - 14:00">13:00 - 14:00 WIB (Setelah Istirahat)</option>
+                                        <option value="14:00 - 15:00">14:00 - 15:00 WIB</option>
+                                    </select>
+                                    <div class="input-icon-right">
+                                        <i data-lucide="chevron-down" class="input-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-action">
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i data-lucide="ticket-plus" class="btn-icon"></i>
+                                Generate Tiket Antrean
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RESULT SECTION -->
+                <div id="resultSection" class="section-container result-section hidden animate-fade-in">
+                    
+                    <div class="result-header">
+                        <div class="success-icon-wrapper">
+                            <i data-lucide="check-circle-2" class="success-icon"></i>
+                        </div>
+                        <h2 class="result-title">Pendaftaran Berhasil!</h2>
+                        <p class="result-subtitle">Tunjukkan E-Tiket ini kepada petugas tata usaha saat kedatangan Anda.</p>
+                        
+                        <!-- Notifikasi Auto-WA -->
+                        <div class="wa-notification">
+                            <i data-lucide="bot" class="wa-notification-icon"></i>
+                            <span>Sistem telah mengirimkan E-Tiket ke WhatsApp Anda</span>
+                        </div>
+                    </div>
+
+                    <!-- Modern Ticket UI -->
+                    <div class="e-ticket-card">
+                        <!-- Top Part -->
+                        <div class="ticket-header ticket-cutout-both">
+                            <p class="ticket-school">SDN Candimulyo 01</p>
+                            <p class="ticket-label">Nomor Antrean</p>
+                            <p id="resNomorAntrean" class="ticket-number">OP-000</p>
+                        </div>
+                        
+                        <!-- Bottom Part -->
+                        <div class="ticket-body">
+                            <div class="ticket-grid">
+                                <div class="ticket-item full-width">
+                                    <span class="ticket-item-label">Nama Pendaftar</span>
+                                    <p id="resNama" class="ticket-item-value">Nama Lengkap</p>
+                                </div>
+                                <div class="ticket-item full-width">
+                                    <span class="ticket-item-label">Tujuan Layanan</span>
+                                    <p id="resLayanan" class="ticket-item-value">Jenis Layanan</p>
+                                </div>
+                                <div class="ticket-item">
+                                    <span class="ticket-item-label">Tanggal</span>
+                                    <p id="resTanggal" class="ticket-item-value flex-align">
+                                        <i data-lucide="calendar" class="ticket-sub-icon"></i> 
+                                        <span id="resTanggalText">DD/MM/YYYY</span>
+                                    </p>
+                                </div>
+                                <div class="ticket-item">
+                                    <span class="ticket-item-label">Waktu</span>
+                                    <p id="resWaktu" class="ticket-item-value flex-align">
+                                        <i data-lucide="clock" class="ticket-sub-icon"></i> 
+                                        <span id="resWaktuText">00:00 WIB</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="result-actions no-print">
+                        <button onclick="window.print()" class="btn btn-primary btn-print">
+                            <i data-lucide="printer" class="btn-icon"></i>
+                            Cetak E-Tiket
+                        </button>
+                        <button onclick="resetForm()" class="btn btn-secondary btn-reset">
+                            <i data-lucide="refresh-cw" class="btn-icon"></i>
+                            Tutup & Buat Baru
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section with Watermark -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Copyright Section (Left) -->
+            <div class="footer-copyright">
+                &copy; 2026 SDN Candimulyo 01. Hak Cipta Dilindungi.
+            </div>
+            
+            <!-- Watermark Section (Right Aligned) -->
+            <div class="footer-watermark">
+                <span>Powered By</span>
+                <span class="watermark-badge">
+                    <i data-lucide="award" class="watermark-icon"></i>
+                    Fudak Winduko, SH. , M.Pd.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
