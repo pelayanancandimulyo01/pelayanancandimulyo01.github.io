@@ -181,3 +181,200 @@ function resetForm() {
         namaInput.focus();
     }
 }
+
+// 5. Logika Modal Dialog Popup (About Me, Tutorial, Saran & Kritik)
+const infoModal = document.getElementById('infoModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalSubtitle = document.getElementById('modalSubtitle');
+const modalBody = document.getElementById('modalBody');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+const modalData = {
+    about: {
+        title: "Tentang CANDIKU",
+        icon: "user",
+        category: "Profil Layanan",
+        body: `
+            <div class="modal-about-content">
+                <p class="about-lead"><strong>CANDIKU (Candi Kebanggaanku)</strong> adalah inovasi sistem pelayanan administrasi sekolah terpadu yang dirancang khusus untuk SDN Candimulyo 01 guna mempermudah civitas akademika dan masyarakat umum.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <i data-lucide="check-circle-2"></i>
+                        <span>Pendaftaran antrean TU secara online yang cepat & praktis.</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <i data-lucide="check-circle-2"></i>
+                        <span>Notifikasi instan tiket antrean dikirim langsung ke WhatsApp.</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <i data-lucide="check-circle-2"></i>
+                        <span>Transparansi alur pelayanan operator sekolah.</span>
+                    </div>
+                </div>
+
+                <div class="developer-credit-box">
+                    <span class="credit-label">Dikembangkan Oleh:</span>
+                    <div>
+                        <a href="https://portofoliowindu.github.io/" target="_blank" class="modal-watermark-link" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+                            Fudak Winduko, SH. , M.Pd.
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    tutorial: {
+        title: "Panduan Penggunaan",
+        icon: "book-open",
+        category: "Panduan Pendaftaran",
+        body: `
+            <ol class="modal-tutorial-list">
+                <li>Isi <strong>Nama Lengkap</strong> Anda sesuai dengan kartu identitas resmi.</li>
+                <li>Masukkan <strong>Nomor WhatsApp</strong> aktif (contoh: 08123456789) untuk menerima tiket digital secara otomatis.</li>
+                <li>Pilih <strong>Tujuan Layanan</strong> administrasi yang Anda perlukan dari menu pilihan.</li>
+                <li>Tentukan <strong>Tanggal Kehadiran</strong> serta prakiraan <strong>Jam Operasional</strong> kedatangan Anda.</li>
+                <li>Klik tombol <strong>Generate Tiket Antrean</strong> untuk memproses.</li>
+                <li>E-Tiket akan dikirimkan ke WhatsApp Anda. Tunjukkan tiket tersebut kepada petugas TU saat Anda tiba di sekolah.</li>
+            </ol>
+        `
+    },
+    saran: {
+        title: "Saran & Kritik",
+        icon: "message-square-plus",
+        category: "Umpan Balik Layanan",
+        body: `
+            <p style="margin-bottom: 16px;">Kami sangat menghargai setiap masukan, saran, maupun kritik Anda guna menyempurnakan layanan dan kenyamanan aplikasi <strong>CANDIKU</strong>.</p>
+            <p style="margin-bottom: 20px;">Silakan kirimkan saran dan kritik Anda secara langsung melalui WhatsApp ke Admin:</p>
+            <a href="https://api.whatsapp.com/send?phone=6285730945687&text=Halo%20Admin,%20saya%20ingin%20memberikan%20saran/kritik%20tentang%20layanan%20CANDIKU..." target="_blank" class="btn btn-primary" style="width:100%; display:inline-flex; justify-content:center; text-decoration:none;">
+                <i data-lucide="message-circle" style="width:18px; height:18px; margin-right:8px;"></i>
+                Kirim Saran via WhatsApp
+            </a>
+        `
+    }
+};
+
+function openModal(type) {
+    const data = modalData[type];
+    if (!data || !infoModal) return;
+
+    // Set judul modal
+    modalTitle.textContent = data.title;
+    
+    // Set kategori dan ikon di subtitle modal
+    if (modalSubtitle) {
+        modalSubtitle.innerHTML = `<i data-lucide="${data.icon}"></i> <span>${data.category}</span>`;
+    }
+    
+    // Set konten modal
+    modalBody.innerHTML = data.body;
+
+    // Tampilkan modal
+    infoModal.classList.remove('hidden');
+
+    // Re-inisialisasi ikon Lucide di dalam modal
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+function closeModal() {
+    if (infoModal) {
+        infoModal.classList.add('hidden');
+    }
+}
+
+// Event Listeners untuk tombol-tombol navigasi header
+const btnAbout = document.getElementById('btnAbout');
+const btnTutorial = document.getElementById('btnTutorial');
+const btnSaran = document.getElementById('btnSaran');
+
+if (btnAbout) btnAbout.addEventListener('click', () => openModal('about'));
+if (btnTutorial) btnTutorial.addEventListener('click', () => openModal('tutorial'));
+if (btnSaran) btnSaran.addEventListener('click', () => openModal('saran'));
+
+// Event Listener untuk tombol tutup
+if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeModal);
+}
+
+// Tutup modal jika pengguna mengklik di luar area kartu modal (pada overlay)
+if (infoModal) {
+    infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) {
+            closeModal();
+        }
+    });
+}
+
+// 6. Logika Hamburger Menu (Layar Kecil)
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileNavDropdown = document.getElementById('mobileNavDropdown');
+const mobBtnAbout = document.getElementById('mobBtnAbout');
+const mobBtnTutorial = document.getElementById('mobBtnTutorial');
+const mobBtnSaran = document.getElementById('mobBtnSaran');
+
+function toggleMobileMenu() {
+    if (!mobileNavDropdown || !mobileMenuBtn) return;
+    const isHidden = mobileNavDropdown.classList.toggle('hidden');
+    mobileMenuBtn.classList.toggle('active', !isHidden);
+    
+    // Animasi perubahan ikon (burger ke silang)
+    if (isHidden) {
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+    } else {
+        mobileMenuBtn.innerHTML = '<i data-lucide="x"></i>';
+    }
+    
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+function closeMobileMenu() {
+    if (!mobileNavDropdown || !mobileMenuBtn) return;
+    mobileNavDropdown.classList.add('hidden');
+    mobileMenuBtn.classList.remove('active');
+    mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+// Event listener klik tombol burger
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+    });
+}
+
+// Event listener untuk item di menu dropdown mobile
+if (mobBtnAbout) {
+    mobBtnAbout.addEventListener('click', () => {
+        openModal('about');
+        closeMobileMenu();
+    });
+}
+if (mobBtnTutorial) {
+    mobBtnTutorial.addEventListener('click', () => {
+        openModal('tutorial');
+        closeMobileMenu();
+    });
+}
+if (mobBtnSaran) {
+    mobBtnSaran.addEventListener('click', () => {
+        openModal('saran');
+        closeMobileMenu();
+    });
+}
+
+// Tutup menu jika klik di mana saja di luar menu
+document.addEventListener('click', (e) => {
+    if (mobileNavDropdown && !mobileNavDropdown.classList.contains('hidden')) {
+        if (!mobileNavDropdown.contains(e.target) && e.target !== mobileMenuBtn && !mobileMenuBtn.contains(e.target)) {
+            closeMobileMenu();
+        }
+    }
+});

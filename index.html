@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Pelayanan Operator Sekolah - SDN Candimulyo 01</title>
+    <title>CANDIKU - Candi Kebanggaanku</title>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
@@ -22,17 +22,61 @@
         <div class="header-container">
             <div class="logo-area">
                 <div class="logo-icon-wrapper">
-                    <i data-lucide="building-2" class="icon-logo"></i>
+                    <img src="https://images2.imgbox.com/5d/14/N2vdTjWr_o.png" alt="CANDIKU Logo" class="icon-logo">
                 </div>
                 <div class="logo-text">
-                    <h1 class="logo-title">SDN Candimulyo 01</h1>
-                    <p class="logo-subtitle">Layanan Terpadu Operator Sekolah</p>
+                    <h1 class="logo-title">CANDIKU</h1>
+                    <p class="logo-subtitle">Candi Kebanggaanku</p>
                 </div>
             </div>
-            <div class="status-badge">
-                <div class="status-dot"></div>
-                <span class="status-text">Senin - Jumat | 08:00 - 15:00</span>
+            <div class="header-right-group">
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    <span class="status-text">Senin - Jumat | 08:00 - 15:00</span>
+                </div>
+                <nav class="header-nav">
+                    <button type="button" class="nav-btn" id="btnAbout" title="About Me">
+                        <i data-lucide="user"></i>
+                    </button>
+                    <button type="button" class="nav-btn" id="btnTutorial" title="Tutorial">
+                        <i data-lucide="book-open"></i>
+                    </button>
+                    <button type="button" class="nav-btn" id="btnSaran" title="Saran & Kritik">
+                        <i data-lucide="message-square-plus"></i>
+                    </button>
+                </nav>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" title="Menu">
+                    <i data-lucide="menu"></i>
+                </button>
             </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-nav-dropdown hidden" id="mobileNavDropdown">
+            <div class="mobile-status-badge">
+                <div class="status-dot"></div>
+                <span>Senin - Jumat | 08:00 - 15:00</span>
+            </div>
+            <ul class="mobile-menu-list">
+                <li>
+                    <button type="button" class="mobile-menu-item" id="mobBtnAbout">
+                        <i data-lucide="user"></i>
+                        <span>About Me</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="mobile-menu-item" id="mobBtnTutorial">
+                        <i data-lucide="book-open"></i>
+                        <span>Tutorial</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="mobile-menu-item" id="mobBtnSaran">
+                        <i data-lucide="message-square-plus"></i>
+                        <span>Saran & Kritik</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
         </div>
     </header>
 
@@ -70,7 +114,7 @@
                 </div>
                 <h3 class="support-title">Butuh Bantuan?</h3>
                 <p class="support-desc">Admin Tata Usaha siap membantu Anda jika mengalami kesulitan.</p>
-                <a href="#" class="btn btn-white btn-support">
+                <a href="https://api.whatsapp.com/send?phone=6285730945687&text=Halo%20Admin%20TU%20CANDIKU,%20saya%20butuh%20bantuan%20terkait%20pelayanan%20administrasi%20sekolah." target="_blank" class="btn btn-white btn-support">
                     <i data-lucide="message-circle" class="btn-icon"></i>
                     Chat Admin TU
                 </a>
@@ -208,7 +252,7 @@
                     <div class="e-ticket-card">
                         <!-- Top Part -->
                         <div class="ticket-header ticket-cutout-both">
-                            <p class="ticket-school">SDN Candimulyo 01</p>
+                            <p class="ticket-school">CANDIKU</p>
                             <p class="ticket-label">Nomor Antrean</p>
                             <p id="resNomorAntrean" class="ticket-number">OP-000</p>
                         </div>
@@ -264,19 +308,40 @@
         <div class="footer-container">
             <!-- Copyright Section (Left) -->
             <div class="footer-copyright">
-                &copy; 2026 SDN Candimulyo 01. Hak Cipta Dilindungi.
+                &copy; 2026 CANDIKU. Hak Cipta Dilindungi.
             </div>
             
             <!-- Watermark Section (Right Aligned) -->
             <div class="footer-watermark">
                 <span>Powered By</span>
-                <span class="watermark-badge">
+                <a href="https://portofoliowindu.github.io/" target="_blank" class="watermark-badge">
                     <i data-lucide="award" class="watermark-icon"></i>
-                    Fudak Winduko, SH. , M.Pd.
-                </span>
+                    <span>Fudak Winduko, SH. , M.Pd.</span>
+                </a>
             </div>
         </div>
     </footer>
+
+    <!-- Modal Dialog Popups -->
+    <div id="infoModal" class="modal-overlay hidden">
+        <div class="modal-card animate-slide-up">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" title="Tutup">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-header">
+                <img src="https://images2.imgbox.com/5d/14/N2vdTjWr_o.png" alt="CANDIKU Logo" class="modal-logo-img">
+                <div class="modal-header-text">
+                    <h3 class="modal-title" id="modalTitle">Judul</h3>
+                    <div class="modal-subtitle" id="modalSubtitle">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
 
     <!-- Application Logic -->
     <script src="script.js"></script>
